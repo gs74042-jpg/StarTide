@@ -1,0 +1,8 @@
+const fs = require('node:fs')
+const path = require('node:path')
+const read = name => fs.readFileSync(path.join(__dirname,'src',name+'.html'),'utf8')
+const pages = ['tarot','love','temple'].map(read)
+const shell = read('shell')
+if (!shell.includes('/*PAGES*/[]')) throw Error('Missing pages marker')
+const data = JSON.stringify(pages).replaceAll('<','\\u003c')
+fs.writeFileSync(path.join(__dirname,'StarTide.html'),shell.replace('/*PAGES*/[]',()=>data))

@@ -1,0 +1,6 @@
+kimi API.txt
+.env*
+*.zip
+node_modules/
+*.log
+.DS_Store
